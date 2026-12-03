@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#102b49" />
+  <title>Compass Carillon — Ocean Adventure</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><div class="eyebrow">A NAUTICAL PUZZLE ADVENTURE</div><h1>COMPASS <span>CARILLON</span></h1></div>
+      </div>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♫ Sound: On</button>
+        <button id="pauseBtn" class="icon-btn">Ⅱ Pause</button>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="side-panel">
+        <div class="panel-card level-card">
+          <div class="eyebrow">CURRENT VOYAGE</div>
+          <div class="level-line"><strong id="levelName">Level 1</strong><span id="levelNumber">1 / 5</span></div>
+          <p id="levelHint">Find the three bell stations and play their melody.</p>
+          <div class="progress-track"><div id="levelProgress" class="progress-fill"></div></div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-title">DUAL BATTERY</div>
+          <div class="battery-row"><span>⚡ Navigation</span><b id="batteryOneText">100%</b></div>
+          <div class="battery"><div id="batteryOne" class="battery-fill"></div></div>
+          <div class="battery-row"><span>🔋 Dash reserve</span><b id="batteryTwoText">100%</b></div>
+          <div class="battery"><div id="batteryTwo" class="battery-fill second"></div></div>
+          <p class="tiny">Normal sailing uses navigation power. Dashing uses reserve power.</p>
+        </div>
+        <div class="panel-card">
+          <div class="panel-title-row">
+            <div class="panel-title">BELL MELODY</div>
+            <button id="melodyBtn" class="mini-btn" type="button" title="Hear melody (M)">🔊 Hear</button>
+          </div>
+          <div id="sequence" class="sequence"><span>1</span><span>3</span><span>2</span></div>
+          <p class="tiny" id="sequenceHint">Visit each bell in order and press STRIKE when nearby.</p>
+        </div>
+        <div class="panel-card compass-card">
+          <div class="panel-title">AZIMUTH COMPASS</div>
+          <div class="compass"><div class="compass-ring"></div><div id="needle" class="needle">▲</div><span class="north">N</span><span class="south">S</span><span class="east">E</span><span class="west">W</span></div>
+          <div class="direction" id="directionText">NORTH • 000°</div>
+        </div>
+      </aside>
+
+      <section class="play-area">
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="600" aria-label="Compass Carillon game area"></canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <div class="big-icon">🧭</div>
+              <div class="eyebrow">WELCOME, NAVIGATOR</div>
+              <h2 id="overlayTitle">The sea is calling.</h2>
+              <p id="overlayText">Steer your compass across the chart, ring the bells in the right order and open the acoustic gate.</p>
+              <button id="mainBtn" class="primary-btn">Start voyage</button>
+            </div>
+          </div>
+          <div class="canvas-hud"><span id="objective">OBJECTIVE: Reach the bell stations</span><span id="score">SCORE 0000</span></div>
+        </div>
+        <div class="mobile-controls">
+          <div class="dpad">
+            <button data-move="up" aria-label="Move up">▲</button>
+            <div><button data-move="left" aria-label="Move left">◀</button><button data-move="down" aria-label="Move down">▼</button><button data-move="right" aria-label="Move right">▶</button></div>
+          </div>
+          <div class="action-controls">
+            <button id="strikeBtn" class="action-btn">🔔<small>STRIKE</small></button>
+            <button id="dashBtn" class="action-btn dash">⚡<small>DASH</small></button>
+          </div>
+        </div>
+        <div class="keyboard-help">MOVE <kbd>WASD</kbd>/<kbd>← ↑ → ↓</kbd> &nbsp; STRIKE <kbd>SPACE</kbd> &nbsp; DASH <kbd>SHIFT</kbd> &nbsp; MELODY <kbd>M</kbd> &nbsp; RESTART <kbd>R</kbd> &nbsp; PAUSE <kbd>P</kbd></div>
+      </section>
+    </section>
+    <footer>✧ Explore the chart • Match the melody • Unlock the sea ✧</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
